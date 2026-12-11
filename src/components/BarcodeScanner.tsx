@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 type Detection = { rawValue: string }
 type Detector = { detect: (source: HTMLVideoElement) => Promise<Detection[]> }
@@ -22,6 +23,14 @@ export function BarcodeScanner({ onDetected }: BarcodeScannerProps) {
     let stream: MediaStream | undefined
     let timer: ReturnType<typeof setTimeout> | undefined
     const DetectorClass = (window as Window & { BarcodeDetector?: DetectorConstructor }).BarcodeDetector
+    const previousOverflow = document.body.style.overflow
+    const previousRootOverflow = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', closeOnEscape)
 
     async function start() {
       if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
@@ -81,19 +90,29 @@ export function BarcodeScanner({ onDetected }: BarcodeScannerProps) {
       stopped = true
       if (timer) clearTimeout(timer)
       stream?.getTracks().forEach(track => track.stop())
+      document.body.style.overflow = previousOverflow
+      document.documentElement.style.overflow = previousRootOverflow
+      document.removeEventListener('keydown', closeOnEscape)
     }
   }, [open])
 
   return (
     <div className="scanner">
-      <button type="button" className="scan-button" onClick={() => setOpen(value => !value)}>
-        {open ? 'Fechar câmera' : '▣  Usar câmera'}
+      <button type="button" className="scan-button" onClick={() => setOpen(true)}>
+        ▣  Usar câmera
       </button>
-      {open && (
-        <div className="scanner-panel">
-          <video ref={videoRef} muted playsInline aria-label="Imagem da câmera para leitura do código de barras" />
-          <p role="status">{message}</p>
-        </div>
+      {open && createPortal(
+        <div className="scanner-backdrop">
+          <section className="scanner-panel" role="dialog" aria-modal="true" aria-labelledby="scanner-title">
+            <div className="scanner-header">
+              <div><h2 id="scanner-title">Ler código de barras</h2><p>Aponte a câmera para o código.</p></div>
+              <button type="button" className="scanner-close" onClick={() => setOpen(false)} aria-label="Fechar câmera">×</button>
+            </div>
+            <div className="scanner-view"><video ref={videoRef} muted playsInline aria-label="Imagem da câmera para leitura do código de barras" /><span className="scanner-frame" aria-hidden="true" /></div>
+            <p className="scanner-status" role="status">{message}</p>
+            <button type="button" className="secondary scanner-cancel" onClick={() => setOpen(false)}>Fechar câmera</button>
+          </section>
+        </div>, document.body,
       )}
     </div>
   )

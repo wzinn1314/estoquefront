@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Logo } from './Logo'
+import { DeveloperCredit } from './DeveloperCredit'
 
 type LoginPageProps = {
   error: string
@@ -61,7 +62,7 @@ export function LoginPage({ error, onLogin }: LoginPageProps) {
           </form>
           <div className="login-support">Seu estoque mais organizado começa aqui. <span>✳</span></div>
         </div>
-        <div className="login-footer">© Estoque.simples · Feito para facilitar sua rotina</div>
+        <div className="login-footer">© Estoque.simples · <DeveloperCredit /></div>
       </main>
     </div>
   )

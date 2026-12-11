@@ -1038,3 +1038,43 @@ label {
   .modal { padding: 20px; }
   .login-content h2 { font-size: 26px; }
 }
+
+/* A leitura acontece em uma camada fixa; o formulário continua acessível ao fechar. */
+.scanner-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #10291fe6;
+  overscroll-behavior: contain;
+}
+.scanner-backdrop .scanner-panel {
+  position: relative;
+  inset: auto;
+  width: min(480px, 100%);
+  max-height: calc(100dvh - 40px);
+  padding: 20px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+}
+.scanner-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.scanner-header h2 { color: #203f2d; font-size: 18px; }
+.scanner-header p { margin: 6px 0 0; color: #81978a; font-size: 12px; }
+.scanner-close { width: 36px; height: 36px; flex-shrink: 0; border-radius: 9px; color: #526c5c; background: #eff5f0; font-size: 24px; }
+.scanner-view { position: relative; overflow: hidden; border-radius: 12px; background: #152d21; aspect-ratio: 4 / 3; }
+.scanner-backdrop .scanner-view video { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; }
+.scanner-frame { position: absolute; inset: 29% 10%; border: 2px solid #fff; border-radius: 12px; box-shadow: 0 0 0 999px #0003; pointer-events: none; }
+.scanner-backdrop .scanner-status { min-height: 18px; margin: 14px 0; color: #607b69; font-size: 12px; line-height: 1.5; }
+.scanner-cancel { width: 100%; }
+.developer-credit a { color: #21865b; font-weight: 700; text-decoration: none; }
+.developer-credit a:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .scanner-backdrop { display: block; padding: 0; }
+  .scanner-backdrop .scanner-panel { display: flex; flex-direction: column; width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)); }
+  .scanner-view { flex: 1; min-height: 150px; max-height: 65vh; aspect-ratio: auto; }
+  .scanner-cancel { margin-top: auto; }
+}

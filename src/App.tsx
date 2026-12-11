@@ -6,6 +6,7 @@ import { useProducts } from './hooks/useProducts'
 import { LoginPage } from './components/LoginPage'
 import { ProductModal } from './components/ProductModal'
 import { Logo } from './components/Logo'
+import { DeveloperCredit } from './components/DeveloperCredit'
 
 function App() {
   const [session,setSession]=useState<string|null>(null),
@@ -303,7 +304,7 @@ function App() {
           <div className="table-foot">
             {visible.length} produto(s) encontrado(s)</div>
         </section>
-        <footer>Estoque.simples <span>✦</span> Feito para facilitar sua rotina.</footer>
+        <footer>Estoque.simples <span>✦</span> <DeveloperCredit /></footer>
       </div>
     </main>
     {modal && (
