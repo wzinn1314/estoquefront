@@ -9,6 +9,6 @@ npm install
 npm run dev
 ```
 
-O frontend encaminha as chamadas `/api` para `http://127.0.0.1:3004` durante o desenvolvimento. É necessário executar a API separadamente para usar login e Firebase; as credenciais e a chave de serviço não fazem parte deste repositório. Para publicar a aplicação, configure também uma API acessível e o encaminhamento de `/api` no ambiente de hospedagem.
+O frontend encaminha as chamadas `/api` para `http://127.0.0.1:3004` durante o desenvolvimento. Na Vercel, `vercel.json` encaminha essas chamadas ao backend `estoquebackend.vercel.app`, preservando o mesmo domínio para o login. As credenciais e a chave de serviço não fazem parte deste repositório e devem ser configuradas no projeto do backend.
 
 Para verificar a compilação, execute `npm run build`.
